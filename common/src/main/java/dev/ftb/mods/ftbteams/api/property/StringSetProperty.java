@@ -24,7 +24,7 @@ public class StringSetProperty extends TeamProperty<Set<String>> {
     }
 
     static StringSetProperty fromNetwork(Identifier id, FriendlyByteBuf buf) {
-        return new StringSetProperty(id, new HashSet<>(buf.readList(b -> b.readUtf(Short.MAX_VALUE))));
+        return new StringSetProperty(id, new HashSet<>(TeamBufCompat.readList(buf, b -> b.readUtf(Short.MAX_VALUE))));
     }
 
     @Override
@@ -41,7 +41,7 @@ public class StringSetProperty extends TeamProperty<Set<String>> {
 
     @Override
     public void write(RegistryFriendlyByteBuf buf) {
-        buf.writeCollection(getDefaultValue(), FriendlyByteBuf::writeUtf);
+        TeamBufCompat.writeCollection(buf, getDefaultValue(), FriendlyByteBuf::writeUtf);
     }
 
     @Override
@@ -70,11 +70,11 @@ public class StringSetProperty extends TeamProperty<Set<String>> {
 
     @Override
     public void writeValue(RegistryFriendlyByteBuf buf, Set<String> value) {
-        buf.writeCollection(value, FriendlyByteBuf::writeUtf);
+        TeamBufCompat.writeCollection(buf, value, FriendlyByteBuf::writeUtf);
     }
 
     @Override
     public Set<String> readValue(RegistryFriendlyByteBuf buf) {
-        return buf.readCollection(HashSet::new, FriendlyByteBuf::readUtf);
+        return new HashSet<>(TeamBufCompat.readList(buf, FriendlyByteBuf::readUtf));
     }
 }

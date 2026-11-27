@@ -55,7 +55,7 @@ public class StringMapProperty<T> extends TeamProperty<Map<String,T>> {
 
     @Override
     public void write(RegistryFriendlyByteBuf buf) {
-        buf.writeMap(getDefaultValue(), FriendlyByteBuf::writeUtf, toNet::accept);
+        TeamBufCompat.writeMap(buf, getDefaultValue(), FriendlyByteBuf::writeUtf, toNet::accept);
     }
 
     @Override
@@ -78,16 +78,16 @@ public class StringMapProperty<T> extends TeamProperty<Map<String,T>> {
 
     @Override
     public Map<String, T> readValue(RegistryFriendlyByteBuf buf) {
-        return buf.readMap(FriendlyByteBuf::readUtf, fromNet::apply);
+        return TeamBufCompat.readMap(buf, FriendlyByteBuf::readUtf, fromNet::apply);
     }
 
     @Override
     public void writeValue(RegistryFriendlyByteBuf buf, Map<String, T> value) {
-        buf.writeMap(value, FriendlyByteBuf::writeUtf, toNet::accept);
+        TeamBufCompat.writeMap(buf, value, FriendlyByteBuf::writeUtf, toNet::accept);
     }
 
     protected static <T> Map<String,T> mapFromNetwork(FriendlyByteBuf buf, Function<FriendlyByteBuf,T> fromNet) {
-        return buf.readMap(FriendlyByteBuf::readUtf, fromNet::apply);
+        return TeamBufCompat.readMap(buf, FriendlyByteBuf::readUtf, fromNet::apply);
     }
 
     public static class ToInteger extends StringMapProperty<Integer> {

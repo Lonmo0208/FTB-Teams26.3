@@ -40,7 +40,7 @@ public class EnumProperty extends TeamProperty<String> {
 
 	static EnumProperty fromNetwork(Identifier id, RegistryFriendlyByteBuf buf) {
 		String def = buf.readUtf(Short.MAX_VALUE);
-		List<String> values = buf.readList(b -> b.readUtf(Short.MAX_VALUE));
+		List<String> values = TeamBufCompat.readList(buf, b -> b.readUtf(Short.MAX_VALUE));
 		int len = buf.readVarInt();
 		Map<String,Component> names = new HashMap<>();
 		for (int i = 0; i < len; i++) {
@@ -62,7 +62,7 @@ public class EnumProperty extends TeamProperty<String> {
 	@Override
 	public void write(RegistryFriendlyByteBuf buf) {
 		buf.writeUtf(getDefaultValue(), Short.MAX_VALUE);
-		buf.writeCollection(values, FriendlyByteBuf::writeUtf);
+		TeamBufCompat.writeCollection(buf, values, FriendlyByteBuf::writeUtf);
 
 		buf.writeVarInt(names.size());
 		names.forEach((k, v) -> {
