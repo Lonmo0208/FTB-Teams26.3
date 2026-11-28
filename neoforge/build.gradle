@@ -34,7 +34,7 @@ neoForge {
 
 repositories {
 	maven {
-		url "https://neoforged.forgecdn.net/releases/"
+		url "https://maven.neoforged.net/releases/"
 	}
 }
 
